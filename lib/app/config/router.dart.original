@@ -1,0 +1,83 @@
+// lib/app/config/router.dart
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+// Importaciones de los ficheros anteriores
+import '../../features/consumer/presentation/screens/kiosk_menu_screen.dart';
+import '../../features/staff/presentation/screens/staff_dashboard_screen.dart';
+import '../../features/kitchen/presentation/screens/kds_monitor_screen.dart';
+import '../../features/analytics/presentation/screens/inventory_analytics_screen.dart';
+
+final GoRouter appRouter = GoRouter(
+  initialLocation: '/setup',
+  routes: [
+    GoRoute(
+      path: '/setup',
+      builder: (context, state) => const SetupHardwareScreen(),
+    ),
+    GoRoute(
+      path: '/consumer/menu',
+      builder: (context, state) => const KioskCartBottomSheet(),
+    ),
+    GoRoute(
+      path: '/staff/dashboard',
+      builder: (context, state) => const StaffDashboardScreen(),
+    ),
+    GoRoute(
+      path: '/kitchen/kds',
+      builder: (context, state) => const KdsMonitorScreen(),
+    ),
+    GoRoute(
+      path: '/analytics/purchases',
+      builder: (context, state) => const InventoryAnalyticsScreen(),
+    ),
+  ],
+);
+
+// Pantalla intermedia de asignación de Rol de Hardware
+class SetupHardwareScreen extends StatelessWidget {
+  const SetupHardwareScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 400),
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.coffee_maker, size: 64, color: Colors.brown),
+              const SizedBox(height: 16),
+              Text(
+                'Configuración de Terminal',
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              const SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: () => context.go('/consumer/menu'),
+                child: const Text('Iniciar como KIOSCO'),
+              ),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: () => context.go('/staff/dashboard'),
+                child: const Text('Iniciar como CAMARERO (Tablet)'),
+              ),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: () => context.go('/kitchen/kds'),
+                child: const Text('Iniciar como COCINA (KDS)'),
+              ),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: () => context.go('/analytics/purchases'),
+                child: const Text('Iniciar como ADMINISTRADOR'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

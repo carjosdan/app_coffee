@@ -1,0 +1,200 @@
+// lib/features/consumer/presentation/screens/kiosk_menu_screen.dart
+import 'package:flutter/material.dart'; 
+
+class KioskMenuScreen extends StatelessWidget {
+  const KioskMenuScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Row(
+        children: [
+          // Barra lateral de categorías
+          NavigationRail(
+            selectedIndex: 0,
+            labelType: NavigationRailLabelType.all,
+            destinations: const [
+              NavigationRailDestination(
+                icon: Icon(Icons.coffee),
+                label: Text('Cafés'),
+              ),
+              NavigationRailDestination(
+                icon: Icon(Icons.cake),
+                label: Text('Repostería'),
+              ),
+              NavigationRailDestination(
+                icon: Icon(Icons.lunch_dining),
+                label: Text('Salados'),
+              ),
+            ],
+            onDestinationSelected: (index) {},
+          ),
+          const VerticalDivider(thickness: 1, width: 1),
+          // Grid de productos
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: GridView.builder(
+                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 250,
+                  childAspectRatio: 0.8,
+                  crossAxisSpacing: 16,
+                  mainAxisSpacing: 16,
+                ),
+                itemCount: 8,
+                itemBuilder: (context, index) => const ProductKioskCard(),
+              ),
+            ),
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _showCartBottomSheet(context),
+        icon: const Icon(Icons.shopping_basket),
+        label: const Text('Mi Pedido (2 items)'),
+      ),
+    );
+  }
+
+  void _showCartBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => const KioskCartBottomSheet(),
+    );
+  }
+}
+
+class ProductKioskCard extends StatelessWidget {
+  const ProductKioskCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Container(
+              color: Colors.brown.shade100,
+              width: double.infinity,
+              child: const Icon(
+                Icons.local_cafe,
+                size: 64,
+                color: Colors.brown,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(12.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Capuccino',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const Text(
+                  '\$3.50',
+                  style: TextStyle(
+                    color: Colors.green,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  height: 48, // Target mínimo UX
+                  child: ElevatedButton(
+                    onPressed: () => _showCustomizeDialog(context),
+                    child: const Text('Agregar'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showCustomizeDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Personalizar Capuccino'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              title: const Text('Leche de Almendras'),
+              trailing: Switch(value: true, onChanged: (v) {}),
+            ),
+            ListTile(
+              title: const Text('Extra Shot Espresso'),
+              trailing: Switch(value: false, onChanged: (v) {}),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Confirmar'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class KioskCartBottomSheet extends StatelessWidget {
+  const KioskCartBottomSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(24),
+      height: MediaQuery.of(context).size.height * 0.7,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Tu Carrito', style: Theme.of(context).textTheme.headlineMedium),
+          const Divider(),
+          Expanded(
+            child: ListView(
+              children: const [
+                ListTile(
+                  title: Text('1x Capuccino'),
+                  subtitle: Text('- Leche de Almendras'),
+                  trailing: Text('\$3.50'),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(
+            width: double.infinity,
+            height: 64,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {},
+              child: const Text(
+                'Enviar a Cocina',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

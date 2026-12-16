@@ -1,0 +1,133 @@
+// lib/features/analytics/presentation/screens/inventory_analytics_screen.dart
+import 'package:flutter/material.dart';
+
+class InventoryAnalyticsScreen extends StatelessWidget {
+  const InventoryAnalyticsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Panel de Control: Insumos y Compras'),
+        actions: [
+          ElevatedButton.icon(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.brown,
+              foregroundColor: Colors.white,
+            ),
+            icon: const Icon(Icons.download),
+            label: const Text('Exportar Lista de Compra'),
+            onPressed: () {},
+          ),
+          const SizedBox(width: 16),
+        ],
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Resumen de Demanda Diaria (Materia Prima)',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Cálculo en tiempo real según comandas del sistema.',
+              style: TextStyle(color: Colors.grey),
+            ),
+            const SizedBox(height: 24),
+            // Tabla de datos extensa
+            Expanded(
+              child: SizedBox(
+                width: double.infinity,
+                child: SingleChildScrollView(
+                  child: DataTable(
+                    headingRowColor: WidgetStateProperty.all(
+                      Colors.grey.shade200,
+                    ),
+                    columns: const [
+                      DataColumn(
+                        label: Text(
+                          'Insumo / Materia Prima',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      DataColumn(
+                        label: Text(
+                          'Consumido Hoy',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      DataColumn(
+                        label: Text(
+                          'Estado de Alerta',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
+                    rows: [
+                      _buildInventoryRow(
+                        'Leche Entera (Litros)',
+                        '24.5 L',
+                        'Crítico / Reponer',
+                        Colors.red,
+                      ),
+                      _buildInventoryRow(
+                        'Café de Especialidad Blend (Kg)',
+                        '8.2 Kg',
+                        'Óptimo',
+                        Colors.green,
+                      ),
+                      _buildInventoryRow(
+                        'Leche de Almendras (Litros)',
+                        '12.0 L',
+                        'Moderar',
+                        Colors.orange,
+                      ),
+                      _buildInventoryRow(
+                        'Medialunas / Croissants (Unidades)',
+                        '45 Uds',
+                        'Óptimo',
+                        Colors.green,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  DataRow _buildInventoryRow(
+    String name,
+    String consumed,
+    String alertStatus,
+    Color badgeColor,
+  ) {
+    return DataRow(
+      cells: [
+        DataCell(
+          Text(name, style: const TextStyle(fontWeight: FontWeight.w500)),
+        ),
+        DataCell(Text(consumed)),
+        DataCell(
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: badgeColor.withAlpha(30),
+              borderRadius: BorderRadius.circular(4),
+            ),
+            child: Text(
+              alertStatus,
+              style: TextStyle(color: badgeColor, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

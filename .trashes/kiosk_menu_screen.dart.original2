@@ -1,0 +1,136 @@
+// Modificación en: lib/features/consumer/presentation/screens/kiosk_menu_screen.dart
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../app/widgets/change_device_role_button.dart';
+import '../../../core/domain/entities/order.dart';
+import '../../../core/presentation/providers/order_provider.dart';
+
+class KioskMenuScreen extends StatelessWidget {
+  const KioskMenuScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Kiosco Coffee'),
+        actions: const [ChangeDeviceRoleButton()],
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Card(
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset(
+                  'assets/images/latte_square.jpeg',
+                  height: 220,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+                const ListTile(
+                  title: Text('Capuccino'),
+                  subtitle: Text('Preparado al momento'),
+                  trailing: Text('\$3.50'),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: () => showModalBottomSheet<void>(
+                        context: context,
+                        isScrollControlled: true,
+                        builder: (_) => const KioskCartBottomSheet(),
+                      ),
+                      icon: const Icon(Icons.shopping_bag_outlined),
+                      label: const Text('Ver carrito'),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class KioskCartBottomSheet extends ConsumerWidget {
+  const KioskCartBottomSheet({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Container(
+      padding: const EdgeInsets.all(24),
+      height: MediaQuery.of(context).size.height * 0.7,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Tu Carrito', style: Theme.of(context).textTheme.headlineMedium),
+          const Divider(),
+          Expanded(
+            child: ListView(
+              children: const [
+                ListTile(
+                  title: Text('1x Capuccino'),
+                  subtitle: Text('• Leche de Almendras'),
+                  trailing: Text('\$3.50'),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(
+            width: double.infinity,
+            height: 64,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {
+                final newOrderId = Random().nextInt(9000) + 1000;
+
+                // Creamos la estructura real del pedido
+                final order = OrderEntity(
+                  id: '#$newOrderId',
+                  tableOrType: 'Kiosco Central',
+                  status: OrderStatus.created,
+                  createdAt: DateTime.now(),
+                  items: [
+                    OrderItem(
+                      id: 'cap-01',
+                      name: 'Capuccino',
+                      quantity: 1,
+                      customizations: ['Leche de Almendras'],
+                    ),
+                  ],
+                );
+
+                // Dispara el estado: Cocina pitará e Inventario se actualizará al mismo tiempo
+                ref.read(ordersProvider.notifier).createOrder(order);
+                Navigator.pop(context);
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('¡Pedido $newOrderId enviado con éxito!'),
+                  ),
+                );
+              },
+              child: const Text(
+                'Enviar a Cocina',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

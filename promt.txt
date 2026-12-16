@@ -1,0 +1,20 @@
+
+Quiero realizar un proyecto es un Getor de Pedidos, que se usará localmente en la tienda.
+Se trata de una herramienta para un café, en el cual se encuentra tres experiencias de usuario:
+1. El consumidor.
+2. El despachador o camarero. 
+3. El cocinero o el que prepara el producto.
+4. El centro de compras, la persona que va obteniendo la lista de
+   los pedidos realizados por usuario.
+ 
+Quiero que realices el Analisis del Proyecto donde se tomen en cuenta los siguientes puntos:
+Descripción detallada de las funcionalidades.
+Pantallas necesarias, con mínimo cuatro (4) o más pantallas definidas claramente.
+Navegaciones previstas y la estructura.
+Conexiones externas a realizar.
+quiero un diseño ui imprimible.
+y un diseño ux.
+que sea intuitiva mostrando clara mente un MVP.
+
+ 
+
