@@ -2,13 +2,13 @@ class KioskProduct {
   final String name;
   final double price;
   final String imagePath;
-  final int category;
+  final int categoryId;
 
   const KioskProduct({
     required this.name,
     required this.price,
     required this.imagePath,
-    required this.category,
+    required this.categoryId,
   });
 
   factory KioskProduct.fromJson(Map<String, dynamic> json) {
@@ -27,10 +27,11 @@ class KioskProduct {
       throw FormatException('Precio no válido para el producto "$name".');
     }
 
-    final category = switch (json['category_id']) {
-      1 => 1,
-      2 => 2,
-      3 => 0,
+    // La API de productos devuelve IDs heredados; se normalizan a /categories.
+    final categoryId = switch (json['category_id']) {
+      1 => 2,
+      2 => 3,
+      3 => 1,
       _ => throw FormatException(
         'Categoría no válida para el producto "$name".',
       ),
@@ -45,7 +46,7 @@ class KioskProduct {
       name: name,
       price: price,
       imagePath: imagePath,
-      category: category,
+      categoryId: categoryId,
     );
   }
 }

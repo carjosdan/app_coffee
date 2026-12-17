@@ -33,7 +33,7 @@ class CategoryFilters extends StatelessWidget {
             onCategorySelected,
             selectedCategory,
             category.name,
-            index,
+            category.id,
           );
         },
       ),

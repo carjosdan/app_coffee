@@ -20,7 +20,7 @@ class KioskMenuScreenMobile extends StatefulWidget {
 }
 
 class _KioskMenuScreenMobileState extends State<KioskMenuScreenMobile> {
-  int _selectedCategory = 0;
+  int? _selectedCategoryId;
   bool _showShoppingList = false;
   final Map<String, int> _cart = {};
   late final http.Client _client;
@@ -50,8 +50,14 @@ class _KioskMenuScreenMobileState extends State<KioskMenuScreenMobile> {
       builder: (context, snapshot) {
         final products = snapshot.data?.products ?? const <KioskProduct>[];
         final categories = snapshot.data?.categories ?? const [];
+        final selectedCategoryId =
+            categories.any((category) => category.id == _selectedCategoryId)
+            ? _selectedCategoryId
+            : categories.isEmpty
+            ? null
+            : categories.first.id;
         final filteredProducts = products
-            .where((product) => product.category == _selectedCategory)
+            .where((product) => product.categoryId == selectedCategoryId)
             .toList();
         final itemCount = _cart.values.fold<int>(
           0,
@@ -108,9 +114,11 @@ class _KioskMenuScreenMobileState extends State<KioskMenuScreenMobile> {
                               AppStyles.sizeBoxheight18,
                               CategoryFilters(
                                 categories: categories,
-                                selectedCategory: _selectedCategory,
-                                onCategorySelected: (index) {
-                                  setState(() => _selectedCategory = index);
+                                selectedCategory: selectedCategoryId ?? -1,
+                                onCategorySelected: (categoryId) {
+                                  setState(
+                                    () => _selectedCategoryId = categoryId,
+                                  );
                                 },
                                 height: 30,
                                 boxWidth: AppStyles.sizeBoxwidth22,
@@ -227,11 +235,11 @@ Widget _buildFilterChip(
   ValueChanged<int> onCategorySelected,
   int selectedCategory,
   String label,
-  int index,
+  int categoryId,
 ) {
-  final selected = index == selectedCategory;
+  final selected = categoryId == selectedCategory;
   return GestureDetector(
-    onTap: () => onCategorySelected(index),
+    onTap: () => onCategorySelected(categoryId),
     behavior: .opaque,
     child: Column(
       mainAxisAlignment: .spaceBetween,
