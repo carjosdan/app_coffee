@@ -51,9 +51,7 @@ class KioskBottomOrderBarMobile extends StatelessWidget {
                   itemCount == 0
                       ? AppStrings.emptyCart
                       : '$itemCount ${itemCount == 1 ? AppStrings.article : AppStrings.articles} · ${formatEuro(total)}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: AppStyles.text, fontSize: 12),
+                  style: AppStyles.secondaryTitleScroll10,
                 ),
               ],
             ),
